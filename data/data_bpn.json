@@ -1,0 +1,202 @@
+[
+  {
+    "metadata": {
+      "kategori_layanan": "Hak Tanggungan",
+      "jenis_dokumen": "Informasi Umum",
+      "referensi_hukum": "UU No. 4 Tahun 1996 tentang Hak Tanggungan",
+      "tags": ["hak tanggungan", "kpr", "agunan bank", "jaminan utang"]
+    },
+    "content_to_embed": "Penjelasan mengenai definisi Hak Tanggungan dan alasan mengapa bank mensyaratkannya sebagai jaminan kredit atau KPR.",
+    "content": "PENGERTIAN HAK TANGGUNGAN\n\nHak Tanggungan adalah hak jaminan yang dibebankan pada hak atas tanah untuk pelunasan utang tertentu, yang memberikan kedudukan diutamakan kepada kreditur (Bank) terhadap kreditur-kreditur lain. Bank memintanya sebagai jaminan kepastian hukum agar jika debitur gagal bayar, Bank berhak mengeksekusi (melelang) tanah tersebut."
+  },
+  {
+    "metadata": {
+      "kategori_layanan": "Hak Tanggungan",
+      "jenis_dokumen": "Syarat",
+      "referensi_hukum": "Pasal 13 UU No. 4 Tahun 1996",
+      "tags": ["syarat daftar ht", "apht", "dokumen jaminan", "bank"]
+    },
+    "content_to_embed": "Daftar dokumen persyaratan untuk mendaftarkan Hak Tanggungan (HT) atas sertifikat tanah di BPN.",
+    "content": "SYARAT PENDAFTARAN HAK TANGGUNGAN\n\nSyarat utama: 1) Sertifikat Asli (SHM/HGB/Hak Pakai), 2) Akta Pemberian Hak Tanggungan (APHT) dari PPAT, 3) Identitas Debitur dan Kreditur (Bank), 4) Salinan Perjanjian Kredit, 5) Surat Kuasa Membebankan Hak Tanggungan (SKMHT) jika dikuasakan."
+  },
+  {
+    "metadata": {
+      "kategori_layanan": "Hak Tanggungan",
+      "jenis_dokumen": "Ketentuan Hukum",
+      "referensi_hukum": "Pasal 15 UU No. 4 Tahun 1996",
+      "tags": ["skmht", "apht", "perbedaan", "kuasa ht", "akta ppat"]
+    },
+    "content_to_embed": "Perbedaan hukum dan fungsi antara Surat Kuasa Membebankan Hak Tanggungan (SKMHT) dan Akta Pemberian Hak Tanggungan (APHT).",
+    "content": "PERBEDAAN SKMHT DAN APHT\n\nAPHT (Akta Pemberian Hak Tanggungan) adalah akta otentik yang memuat pembebanan HT, dibuat langsung oleh PPAT saat pemilik tanah hadir. Sedangkan SKMHT adalah surat kuasa (dibuat di Notaris/PPAT) dari pemilik tanah kepada Bank untuk mewakilinya menandatangani APHT kelak, biasanya digunakan jika sertifikat belum selesai diproses di BPN atau untuk plafon kredit kecil."
+  },
+  {
+    "metadata": {
+      "kategori_layanan": "Hak Tanggungan",
+      "jenis_dokumen": "Ketentuan Hukum",
+      "referensi_hukum": "Pasal 15 ayat (3) dan (4) UU No. 4 Tahun 1996",
+      "tags": ["masa berlaku skmht", "kadaluarsa skmht", "jangka waktu kuasa"]
+    },
+    "content_to_embed": "Aturan mengenai batas waktu maksimal penggunaan atau masa berlaku dokumen SKMHT sebelum wajib dijadikan APHT.",
+    "content": "MASA BERLAKU SKMHT\n\nMasa berlaku SKMHT adalah 1 (satu) bulan untuk tanah yang sudah bersertifikat, dan 3 (tiga) bulan untuk tanah yang belum bersertifikat (Girik/masih proses pendaftaran). Pengecualian masa berlaku yang lebih lama (bisa sampai akhir masa kredit) diberikan khusus untuk kredit program pemerintah seperti KPR Bersubsidi/Kredit Usaha Rakyat (KUR)."
+  },
+  {
+    "metadata": {
+      "kategori_layanan": "Hak Tanggungan",
+      "jenis_dokumen": "Ketentuan Tarif",
+      "referensi_hukum": "Lampiran PP No. 128 Tahun 2015",
+      "tags": ["biaya pnbp ht", "biaya jaminan", "tarif pendaftaran ht"]
+    },
+    "content_to_embed": "Rincian dan cara menghitung biaya resmi (PNBP) yang disetorkan ke BPN untuk layanan pendaftaran Hak Tanggungan.",
+    "content": "BIAYA PNBP HAK TANGGUNGAN\n\nBiaya PNBP Hak Tanggungan bersifat progresif berdasarkan Nilai Hak Tanggungan (Plafon Kredit). Contoh: Nilai s/d 250 Juta biayanya Rp 50.000; > 250 Juta s/d 1 Miliar biayanya Rp 200.000; > 1 Miliar s/d 10 Miliar biayanya Rp 2.500.000; dan nilai tertinggi (> 1 Triliun) biayanya maksimal Rp 50.000.000."
+  },
+  {
+    "metadata": {
+      "kategori_layanan": "Layanan Elektronik",
+      "jenis_dokumen": "SOP",
+      "referensi_hukum": "Permen ATR/BPN No. 5 Tahun 2020",
+      "tags": ["ht elektronik", "ht-el", "prosedur online", "mitra bpn"]
+    },
+    "content_to_embed": "Prosedur pendaftaran Hak Tanggungan Elektronik (HT-el) yang dilakukan secara digital tanpa tatap muka.",
+    "content": "PROSEDUR HAK TANGGUNGAN ELEKTRONIK (HT-EL)\n\nSaat ini pendaftaran HT wajib elektronik. PPAT mengunggah dokumen APHT dan pendukung ke sistem Mitra BPN. Bank penerima HT akan menyetujui draf pendaftaran di sistem dan membayar PNBP. BPN memproses secara digital dan menerbitkan Sertifikat Hak Tanggungan Elektronik (berupa file PDF dengan QR Code)."
+  },
+  {
+    "metadata": {
+      "kategori_layanan": "Hak Tanggungan",
+      "jenis_dokumen": "SOP",
+      "referensi_hukum": "Permen ATR/BPN No. 5 Tahun 2020",
+      "tags": ["waktu proses ht-el", "sla", "estimasi waktu ht"]
+    },
+    "content_to_embed": "Estimasi waktu (SLA) penerbitan Sertifikat Hak Tanggungan Elektronik sejak berkas diunggah dan PNBP dibayar.",
+    "content": "ESTIMASI WAKTU HT-EL\n\nBerdasarkan aturan layanan elektronik, proses penerbitan Sertifikat Hak Tanggungan Elektronik (HT-el) maksimal diselesaikan dalam 7 (tujuh) hari kerja setelah persyaratan dinyatakan lengkap dan PNBP dibayarkan secara sistem."
+  },
+  {
+    "metadata": {
+      "kategori_layanan": "Hak Tanggungan",
+      "jenis_dokumen": "Ketentuan Hukum",
+      "referensi_hukum": "Pasal 10 ayat (2) UU No. 4 Tahun 1996",
+      "tags": ["wajib ppat", "pembuatan apht", "pejabat akta"]
+    },
+    "content_to_embed": "Kewajiban penggunaan jasa Pejabat Pembuat Akta Tanah (PPAT) dalam proses pembebanan Hak Tanggungan.",
+    "content": "KEWAJIBAN MELALUI PPAT\n\nYa, wajib. Pembebanan Hak Tanggungan hanya sah jika dilakukan dengan pembuatan Akta Pemberian Hak Tanggungan (APHT) oleh Pejabat Pembuat Akta Tanah (PPAT) di wilayah kerja tempat tanah tersebut berada. Bank dan pemilik tanah harus hadir di hadapan PPAT."
+  },
+  {
+    "metadata": {
+      "kategori_layanan": "Hak Tanggungan",
+      "jenis_dokumen": "Ketentuan Hukum",
+      "referensi_hukum": "Pasal 6 UU No. 4 Tahun 1996",
+      "tags": ["wanprestasi", "gagal bayar", "eksekusi lelang", "parate executie"]
+    },
+    "content_to_embed": "Konsekuensi hukum dan hak eksekusi bagi pihak Bank jika debitur gagal bayar (wanprestasi) atas kreditnya.",
+    "content": "AKIBAT WANPRESTASI (EKSEKUSI)\n\nJika debitur wanprestasi, berdasarkan Pasal 6 UU HT, Kreditur pemegang Hak Tanggungan pertama mempunyai hak 'Parate Executie' (hak untuk menjual objek jaminan atas kekuasaan sendiri) melalui pelelangan umum untuk melunasi piutangnya tanpa perlu putusan/penetapan pengadilan."
+  },
+  {
+    "metadata": {
+      "kategori_layanan": "Hak Tanggungan",
+      "jenis_dokumen": "Ketentuan Hukum",
+      "referensi_hukum": "Pasal 5 UU No. 4 Tahun 1996",
+      "tags": ["ht peringkat", "jaminkan lagi", "utang kedua", "peringkat ht"]
+    },
+    "content_to_embed": "Informasi mengenai apakah satu sertifikat tanah dapat dijaminkan lebih dari satu kali untuk kredit yang berbeda.",
+    "content": "HAK TANGGUNGAN PERINGKAT BERIKUTNYA\n\nBisa. Satu objek tanah dapat dibebani lebih dari satu Hak Tanggungan untuk menjamin utang yang berbeda. Ini disebut HT Peringkat Pertama, Peringkat Kedua, dan seterusnya. Jika dieksekusi, hasil lelang akan digunakan melunasi utang pemegang Peringkat Pertama dahulu, sisanya baru untuk Peringkat Kedua."
+  },
+  {
+    "metadata": {
+      "kategori_layanan": "Hak Tanggungan",
+      "jenis_dokumen": "Ketentuan Hukum",
+      "referensi_hukum": "Pasal 10 ayat (3) UU No. 4 Tahun 1996",
+      "tags": ["ht tanah girik", "jaminan girik", "syarat jaminan adat"]
+    },
+    "content_to_embed": "Aturan pembebanan Hak Tanggungan untuk objek tanah yang masih berstatus belum bersertifikat atau tanah adat (girik).",
+    "content": "HAK TANGGUNGAN PADA TANAH GIRIK\n\nSecara langsung tidak bisa. Objek Hak Tanggungan wajib tanah terdaftar (bersertifikat). Namun, tanah girik dapat dijadikan jaminan jika pemberian Hak Tanggungannya (dengan SKMHT) dilakukan bersamaan dengan permohonan Pendaftaran Tanah Pertama Kali (konversi) di BPN."
+  },
+  {
+    "metadata": {
+      "kategori_layanan": "Hak Tanggungan",
+      "jenis_dokumen": "Informasi Umum",
+      "referensi_hukum": "Pasal 22 UU No. 4 Tahun 1996",
+      "tags": ["roya", "pengertian roya", "lunas", "hapus ht"]
+    },
+    "content_to_embed": "Definisi Roya Hak Tanggungan dan kapan pengurusan dokumen ini harus dilakukan oleh pemilik tanah.",
+    "content": "PENGERTIAN ROYA\n\nRoya adalah proses pencoretan atau penghapusan catatan Hak Tanggungan (beban utang) di buku tanah dan sertifikat hak atas tanah di BPN. Roya wajib diurus segera setelah kredit atau utang di Bank dinyatakan lunas secara penuh agar sertifikat kembali berstatus 'bersih' dari ikatan."
+  },
+  {
+    "metadata": {
+      "kategori_layanan": "Layanan Elektronik",
+      "jenis_dokumen": "SOP",
+      "referensi_hukum": "Permen ATR/BPN No. 5 Tahun 2020",
+      "tags": ["roya elektronik", "roya-el", "prosedur roya", "online"]
+    },
+    "content_to_embed": "Tata cara dan prosedur pengurusan penghapusan Hak Tanggungan secara online (Roya Elektronik).",
+    "content": "PROSEDUR ROYA ELEKTRONIK (ROYA-EL)\n\nBank (kreditur) menerbitkan Surat Roya Elektronik. Pemohon (atau Bank) kemudian login ke sistem layanan elektronik BPN, mengunggah Surat Roya dan SHT, lalu membayar PNBP. BPN akan memproses pencoretan di database secara digital. Tidak ada lagi cap manual (tinta) dari BPN di sertifikat fisik; status roya dapat dicek lewat aplikasi."
+  },
+  {
+    "metadata": {
+      "kategori_layanan": "Hak Tanggungan",
+      "jenis_dokumen": "Ketentuan Tarif",
+      "referensi_hukum": "Lampiran PP No. 128 Tahun 2015",
+      "tags": ["biaya roya", "tarif roya", "pnbp lunas"]
+    },
+    "content_to_embed": "Besaran biaya Penerimaan Negara Bukan Pajak (PNBP) yang resmi berlaku untuk permohonan pencatatan Roya.",
+    "content": "BIAYA PNBP ROYA\n\nBiaya PNBP layanan Pencatatan Penghapusan Hak Tanggungan (Roya) sangat murah, yaitu seragam Rp 50.000 per sertifikat Hak Tanggungan yang akan dihapus, terlepas dari berapapun besaran nilai kredit yang dilunasi sebelumnya."
+  },
+  {
+    "metadata": {
+      "kategori_layanan": "Hak Tanggungan",
+      "jenis_dokumen": "SOP",
+      "referensi_hukum": "SOP Layanan BPN",
+      "tags": ["surat roya hilang", "sht hilang", "syarat roya hilang"]
+    },
+    "content_to_embed": "Tindakan dan persyaratan tambahan untuk memproses Roya jika dokumen aslinya (SHT atau Surat Roya) hilang.",
+    "content": "ROYA JIKA DOKUMEN HILANG\n\nJika Sertifikat Hak Tanggungan (SHT) atau Surat Roya asli dari Bank hilang, syarat tambahannya adalah: 1) Surat Tanda Lapor Kehilangan dari Kepolisian, dan 2) Meminta Surat Keterangan/Surat Roya pengganti dari Bank (Kreditur) yang menegaskan bahwa utang tersebut memang sudah lunas."
+  },
+  {
+    "metadata": {
+      "kategori_layanan": "Peralihan Hak",
+      "jenis_dokumen": "Ketentuan Hukum",
+      "referensi_hukum": "UU No. 4 Tahun 1996",
+      "tags": ["jual beli agunan", "over kredit", "jual tanah diagunkan", "syarat pelunasan"]
+    },
+    "content_to_embed": "Ketentuan mengenai penjualan atau proses balik nama sertifikat tanah yang statusnya masih diagunkan di bank.",
+    "content": "MENJUAL TANAH YANG SEDANG DIAGUNKAN\n\nTidak bisa dibalik nama secara langsung. Anda harus melunasi sisa utang ke Bank terlebih dahulu. Biasanya dilakukan sistem pelunasan bersamaan: Pembeli melunasi ke Bank, Bank mengeluarkan Surat Roya dan Sertifikat asli, diroya di BPN, kemudian di hari yang sama PPAT membuatkan AJB untuk proses balik nama."
+  },
+  {
+    "metadata": {
+      "kategori_layanan": "Hak Tanggungan",
+      "jenis_dokumen": "Informasi Umum",
+      "referensi_hukum": "Pasal 22 UU No. 4 Tahun 1996",
+      "tags": ["roya otomatis", "hapus ht otomatis", "status lunas", "sertifikat bersih"]
+    },
+    "content_to_embed": "Penjelasan mengenai apakah catatan Hak Tanggungan di BPN hilang secara otomatis setelah kredit lunas di bank.",
+    "content": "HAK TANGGUNGAN TIDAK HAPUS OTOMATIS\n\nTidak otomatis. Meskipun secara hukum utang sudah lunas, namun secara administrasi pertanahan, catatan pembebanan (blokir Bank) di sertifikat dan Buku Tanah BPN masih tetap ada. Pemilik tanah tetap harus secara aktif memohon dan mendaftarkan proses Roya ke Kantor Pertanahan agar catatan tersebut dicoret."
+  },
+  {
+    "metadata": {
+      "kategori_layanan": "Hak Tanggungan",
+      "jenis_dokumen": "SOP",
+      "referensi_hukum": "SOP Layanan BPN & OJK",
+      "tags": ["bank likuidasi", "bank tutup", "roya bank merger", "surat lunas eks bank"]
+    },
+    "content_to_embed": "Prosedur penyelesaian Roya jika bank tempat kredit dahulu sudah tutup, bangkrut, atau dilikuidasi.",
+    "content": "ROYA JIKA BANK DILIKUIDASI\n\nJika Bank tutup, Anda perlu menelusuri siapa yang mengambil alih piutang bank tersebut. Jika dilikuidasi negara, biasanya piutang dikelola KPKNL atau Tim Likuidasi dari OJK/LPS. Anda harus meminta Surat Keterangan Lunas dari lembaga pengambil alih tersebut sebagai syarat pengganti Surat Roya untuk diproses di BPN."
+  },
+  {
+    "metadata": {
+      "kategori_layanan": "Hak Tanggungan",
+      "jenis_dokumen": "Ketentuan Hukum",
+      "referensi_hukum": "Pasal 4 UU No. 4 Tahun 1996 & UU No. 20 Tahun 2011",
+      "tags": ["ht apartemen", "jaminan sarusun", "objek ht", "kpa"]
+    },
+    "content_to_embed": "Status apartemen (Sarusun) sebagai objek jaminan utang yang sah dan dapat dibebani Hak Tanggungan.",
+    "content": "APARTEMEN SEBAGAI OBJEK HAK TANGGUNGAN\n\nYa, sangat bisa. Hak Milik Atas Satuan Rumah Susun (HMSRS) atau apartemen yang berdiri di atas tanah Hak Milik, Hak Guna Bangunan (HGB), atau Hak Pakai adalah objek Hak Tanggungan yang sah secara hukum, dan prosedurnya (untuk mendapatkan KPA - Kredit Pemilikan Apartemen) sama dengan tanah tapak."
+  },
+  {
+    "metadata": {
+      "kategori_layanan": "Hak Tanggungan",
+      "jenis_dokumen": "Informasi Umum",
+      "referensi_hukum": "SOP Pelayanan Pertanahan BPN",
+      "tags": ["urus roya sendiri", "roya tanpa ppat", "perwakilan bank", "loket bpn"]
+    },
+    "content_to_embed": "Penjelasan mengenai kebolehan pemilik tanah mendaftarkan permohonan Roya sendiri tanpa bantuan Notaris/PPAT.",
+    "content": "MENGURUS ROYA SENDIRI\n\nBisa. Berbeda dengan pembuatan APHT atau Balik Nama Jual Beli yang wajib melalui PPAT, layanan Roya (Penghapusan Hak Tanggungan) dapat diurus sendiri oleh pemilik tanah langsung di loket Kantor Pertanahan, asalkan Surat Roya, SHT asli, dan KTP pemilik sudah lengkap."
+  }
+]
