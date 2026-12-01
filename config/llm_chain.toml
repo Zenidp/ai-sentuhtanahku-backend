@@ -1,0 +1,204 @@
+# Fallback chain LLM Senta — urutan = prioritas (paling atas dicoba duluan).
+#
+# Aturan main:
+#   - Semua model di sini GRATIS dan dipanggil lewat API (tidak ada model di server).
+#   - Urutkan dari kualitas terbaik ke terendah. Urutan saat ini berdasarkan ukuran/generasi
+#     model + uji jawaban Bahasa Indonesia; akan disempurnakan dengan set evaluasi (Fase 2).
+#   - Model yang mati JANGAN dihapus — set `enabled = false` + tulis alasannya di
+#     `note`, supaya riwayatnya terlihat dan mudah diaktifkan lagi.
+#   - Setelah mengubah file ini: `make restart` (folder config di-mount, tanpa build ulang).
+#   - Cek kondisi live: `make llm-status` dan GET /test-provider/{provider}/{model}
+#     (keduanya butuh header X-API-Key bila SENTA_API_KEY diset).
+#   - Riset & hasil uji: docs/research/2026-12-01-model-ai-gratis.md
+#                        docs/research/2026-12-01-kandidat-model-tambahan.md
+#   - Satu model boleh muncul di beberapa provider (mis. gpt-oss-120b di Groq & Cloudflare):
+#     kuota & gangguan tiap provider terpisah, jadi ini menambah ketahanan.
+#
+# provider yang dikenal: openrouter, groq, cerebras, sambanova, mistral, nvidia,
+#                        scaleway, cloudflare, gemini
+
+# ── Tier 1: model terbesar ────────────────────────────────────────────────
+[[model]]
+provider = "openrouter"
+model = "nvidia/nemotron-3-ultra-550b-a55b:free"
+note = "550B MoE (55B aktif). Uji 1 Des 2026: OK 1–11 dtk, kadang timeout"
+
+[[model]]
+provider = "openrouter"
+model = "baidu/ernie-5.5-flash-preview:free"
+note = "280B. Uji 1 Des 2026: OK 2 dtk, kadang 429"
+
+[[model]]
+provider = "gemini"
+model = "gemini-3.8-flash"
+note = "Uji 1 Des 2026: sering 503/429 — circuit breaker menangani"
+
+[[model]]
+provider = "gemini"
+model = "gemini-3.7-flash"
+note = "Uji 1 Des 2026: sering 503/429"
+
+[[model]]
+provider = "gemini"
+model = "gemini-3.6-flash"
+note = "Uji 1 Des 2026: fluktuatif 503"
+
+# ── Tier 2: ~120B ─────────────────────────────────────────────────────────
+[[model]]
+provider = "groq"
+model = "openai/gpt-oss-120b"
+note = "120B. Uji 1 Des 2026: OK 0.7–2 dtk, paling andal hari ini"
+
+[[model]]
+provider = "cloudflare"
+model = "@cf/openai/gpt-oss-120b"
+note = "120B, provider kedua untuk model yang sama. Uji 1 Des 2026: OK 1.9 dtk"
+
+[[model]]
+provider = "gemini"
+model = "gemini-3.5-flash"
+note = "Uji 1 Des 2026: fluktuatif 503"
+
+[[model]]
+provider = "cloudflare"
+model = "@cf/meta/llama-4-scout-17b-16e-instruct"
+note = "109B MoE (17B aktif). Uji 1 Des 2026: OK 3 dtk"
+
+# ── Tier 3: 70B & model kuat menengah ─────────────────────────────────────
+[[model]]
+provider = "cloudflare"
+model = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+note = "70B. Uji 1 Des 2026: OK 3–14 dtk"
+
+[[model]]
+provider = "cloudflare"
+model = "@cf/aisingapore/gemma-sea-lion-v4-27b-it"
+note = "27B, dilatih khusus bahasa Asia Tenggara (termasuk Indonesia). Uji: OK 1.4 dtk. Kandidat naik peringkat setelah evaluasi"
+
+[[model]]
+provider = "openrouter"
+model = "nvidia/nemotron-3.5-super-vl:free"
+note = "Reasoning. Uji 1 Des 2026: OK 6.8 dtk (butuh max_tokens besar)"
+
+[[model]]
+provider = "openrouter"
+model = "google/gemma-4-31b-it:free"
+note = "31B. Uji 1 Des 2026: 429 rate limit (model ada)"
+
+[[model]]
+provider = "groq"
+model = "qwen/qwen3.8-27b"
+note = "27B. Uji 1 Des 2026: OK 0.3–2 dtk"
+
+[[model]]
+provider = "cloudflare"
+model = "@cf/mistralai/mistral-small-3.1-24b-instruct"
+note = "24B. Uji 1 Des 2026: OK 2.3 dtk"
+
+[[model]]
+provider = "openrouter"
+model = "nvidia/nemotron-3.5-lightning:free"
+note = "30B MoE (3B aktif), reasoning. Uji 1 Des 2026: OK 6 dtk"
+
+[[model]]
+provider = "cloudflare"
+model = "@cf/qwen/qwen3.8-27b"
+note = "27B reasoning — lambat di Cloudflare. Uji 1 Des 2026: OK 14 dtk"
+
+[[model]]
+provider = "cloudflare"
+model = "@cf/google/gemma-4-26b-a4b-it"
+note = "26B MoE (4B aktif) reasoning — lambat. Uji 1 Des 2026: OK 17 dtk"
+
+# ── Tier 4: router acak & model kecil ─────────────────────────────────────
+[[model]]
+provider = "openrouter"
+model = "openrouter/free"
+note = "Router acak ke model gratis mana pun — kualitas tidak bisa ditebak. Uji: OK 8 dtk"
+
+[[model]]
+provider = "groq"
+model = "openai/gpt-oss-20b"
+note = "20B. Uji 1 Des 2026: OK 0.7 dtk (jawaban kurang tepat di 1 uji)"
+
+[[model]]
+provider = "cloudflare"
+model = "@cf/openai/gpt-oss-20b"
+note = "20B, provider kedua. Uji 1 Des 2026: OK 1.9 dtk"
+
+[[model]]
+provider = "gemini"
+model = "gemini-flash-lite-latest"
+note = "Alias 'latest' agar tidak mati saat model dipensiunkan. Uji: OK, andal"
+
+[[model]]
+provider = "gemini"
+model = "gemini-3.5-flash-lite"
+note = "Jaring pengaman terakhir. Uji 1 Des 2026: OK"
+
+# ═══ NONAKTIF ═════════════════════════════════════════════════════════════
+[[model]]
+provider = "cloudflare"
+model = "@cf/zai-org/glm-4.7-flash"
+enabled = false
+note = "Jawaban OK tapi 29 dtk (melebihi jatah 20 dtk per model). Z.ai langsung (key baru) mungkin lebih cepat"
+
+[[model]]
+provider = "openrouter"
+model = "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+enabled = false
+note = "Jawaban keliru saat uji (hak tanggungan = 'hak menggunakan tanah')"
+
+[[model]]
+provider = "cloudflare"
+model = "@cf/meta/llama-3.1-8b-instruct"
+enabled = false
+note = "410 deprecated di endpoint OpenAI-compatible Cloudflare (1 Des 2026)"
+
+[[model]]
+provider = "cloudflare"
+model = "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
+enabled = false
+note = "403 — hanya untuk Workers Paid"
+
+[[model]]
+provider = "cloudflare"
+model = "@cf/zai-org/glm-5.3"
+enabled = false
+note = "403 — hanya untuk Workers Paid"
+
+[[model]]
+provider = "sambanova"
+model = "DeepSeek-V3.1"
+enabled = false
+note = "401 Unauthorized — key tidak berlaku; status free tier diperdebatkan"
+
+[[model]]
+provider = "cerebras"
+model = "gpt-oss-120b"
+enabled = false
+note = "402 Payment Required — free tier jadi trial berbayar"
+
+[[model]]
+provider = "nvidia"
+model = "nvidia/nemotron-3-super-120b-a12b"
+enabled = false
+note = "410 Gone untuk semua model NVIDIA NIM"
+
+[[model]]
+provider = "scaleway"
+model = "qwen3-235b-a22b-instruct-2507"
+enabled = false
+note = "403 Forbidden — jatah 1 juta token gratis habis"
+
+[[model]]
+provider = "mistral"
+model = "mistral-small-2506"
+enabled = false
+note = "402/400 — Mistral tidak punya API gratis lagi sejak Nov 2026"
+
+[[model]]
+provider = "groq"
+model = "llama-3.3-70b-versatile"
+enabled = false
+note = "404 — dipensiunkan Groq (Agu 2026)"

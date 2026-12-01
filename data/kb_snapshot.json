@@ -290,6 +290,24 @@
     "content": "ESTIMASI WAKTU BALIK NAMA\n\nBerdasarkan Standar Operasional Prosedur (SOP) BPN, penyelesaian balik nama adalah 5 (lima) hari kerja sejak berkas dinyatakan lengkap dan pembayaran PNBP diterima. Namun, dalam praktiknya bisa memakan waktu 14-30 hari tergantung beban kerja kantor pertanahan setempat."
   },
   {
+    "id": "2bb3dd36-91f6-454e-9464-fbc6870c1e50",
+    "metadata": {
+      "tags": [
+        "kasi wilayah",
+        "kepala seksi wilayah",
+        "kode wilayah",
+        "nomor kode",
+        "N71001",
+        "N76001"
+      ],
+      "jenis_dokumen": "Informasi Umum",
+      "referensi_hukum": "Peraturan Menteri ATR/Kepala BPN",
+      "kategori_layanan": "Kasi Wilayah"
+    },
+    "content_to_embed": "Ada berapa Kasi Wilayah dan berapa nomor kode masing-masing Kasi (Kepala Seksi) Wilayah I, II, III, IV, V, dan VI?",
+    "content": "KODE KASI WILAYAH\n\nTerdapat 6 (enam) Kasi (Kepala Seksi) Wilayah. Nomor kode masing-masing Kasi Wilayah adalah:\n- Kasi Wilayah I: N71001\n- Kasi Wilayah II: N72001\n- Kasi Wilayah III: N73001\n- Kasi Wilayah IV: N74001\n- Kasi Wilayah V: N75001\n- Kasi Wilayah VI: N76001"
+  },
+  {
     "id": "2e99e23a-5daa-4d60-a935-dc6d33aed95e",
     "metadata": {
       "tags": [
@@ -480,7 +498,7 @@
       "kategori_layanan": "Hak Tanggungan"
     },
     "content_to_embed": "Penjelasan mengenai kebolehan pemilik tanah mendaftarkan permohonan Roya sendiri tanpa bantuan Notaris/PPAT.",
-    "content": "MENGURUS ROYA SENDIRI\n\nBisa. Berbeda dengan pembuatan APHT atau Balik Nama Jual Beli yang wajib melalui PPAT, layanan Roya (Penghapusan Hak Tanggungan) dapat diurus sendiri oleh pemilik tanah langsung di loket Kantor Pertanahan, asalkan Surat Roya, SHT asli, dan KTP pemilik sudah lengkap."
+    "content": "MENGURUS ROYA SENDIRI\n\nBisa, sepanjang Hak Tanggungannya masih analog sehingga pendaftarannya lewat loket Kantor Pertanahan. Berbeda dengan pembuatan APHT atau Balik Nama Jual Beli yang wajib melalui PPAT, layanan Roya dapat didaftarkan sendiri oleh pemilik tanah, asalkan Surat Roya, SHT asli, dan KTP pemilik sudah lengkap.\n\nPendaftaran di loket juga tidak harus dilakukan pemilik secara pribadi. Yang mendaftarkan bisa pemilik sendiri, PPAT, atau petugas bank. Pihak selain pemilik bertindak sebagai penerima kuasa.\n\nJika Hak Tanggungannya elektronik, Roya tidak dapat diurus sendiri, karena pendaftarannya hanya bisa lewat portal kreditor.atrbpn.go.id yang diakses oleh bank."
   },
   {
     "id": "539c0fc0-8b43-42f8-ad80-2eb140fd15b7",
@@ -1264,7 +1282,7 @@
       "kategori_layanan": "Layanan Elektronik"
     },
     "content_to_embed": "Tata cara dan prosedur pengurusan penghapusan Hak Tanggungan secara online (Roya Elektronik).",
-    "content": "PROSEDUR ROYA ELEKTRONIK (ROYA-EL)\n\nBank (kreditur) menerbitkan Surat Roya Elektronik. Pemohon (atau Bank) kemudian login ke sistem layanan elektronik BPN, mengunggah Surat Roya dan SHT, lalu membayar PNBP. BPN akan memproses pencoretan di database secara digital. Tidak ada lagi cap manual (tinta) dari BPN di sertifikat fisik; status roya dapat dicek lewat aplikasi."
+    "content": "PROSEDUR PENGAJUAN ROYA (HT ANALOG & HT ELEKTRONIK)\n\nJALUR PENGAJUAN DITENTUKAN JENIS HAK TANGGUNGAN, BUKAN PILIHAN PEMOHON:\n- HT Analog: HANYA dapat didaftarkan lewat loket Kantor Pertanahan.\n- HT Elektronik: HANYA dapat didaftarkan lewat portal kreditor.atrbpn.go.id.\nTidak ada jalur alternatif. HT Analog tidak bisa diajukan lewat portal, dan HT Elektronik tidak bisa diajukan lewat loket. Portal kreditor.atrbpn.go.id adalah portal khusus bank/kreditur, pemohon perorangan tidak punya akses ke sana. Roya juga tidak dapat diajukan lewat aplikasi Sentuh Tanahku.\n\nDUA DOKUMEN BERBEDA, JANGAN TERTUKAR:\n1. Sertipikat hak atas tanah (SHM/HGB) adalah dokumen kepemilikan milik pemohon. Analog atau elektroniknya SERTIPIKAT INI yang menentukan ada tidaknya proses alih media dan bentuk keluaran Roya.\n2. Sertipikat Hak Tanggungan (SHT) adalah dokumen pembebanan utang yang dipegang bank. Analog atau elektroniknya HAK TANGGUNGAN ini yang menentukan jalur pengajuan.\nJangan menyimpulkan jenis sertipikat hak atas tanah dari jenis SHT, atau sebaliknya. Keduanya bisa berbeda.\n\nA. JALUR LOKET (wajib untuk HT Analog)\nSurat Lunas dan SHT dibawa ke loket Kantor Pertanahan untuk proses pencetakan Roya (cap manual).\nYang mendaftarkan berkas di loket tidak harus pemilik tanah secara pribadi. Pendaftaran dapat dilakukan oleh pemilik tanah sendiri, oleh PPAT, atau oleh petugas bank. Pihak selain pemilik bertindak sebagai penerima kuasa.\nBentuk keluaran bergantung pada sertipikat hak atas tanah:\n- Masih analog: saat pendaftaran berkas Roya dilakukan proses alih media, hasilnya terbit Sertipikat Elektronik (Sertel) Edisi Roya.\n- Sudah elektronik: tidak melewati alih media, Sertel Edisi Roya langsung terbit.\n\nB. JALUR PORTAL KREDITOR (wajib untuk HT Elektronik)\nSeluruh langkah 1 sampai 3 dikerjakan oleh bank, bukan oleh pemohon.\n1. Bank menerbitkan Surat Roya.\n2. Bank login ke kreditor.atrbpn.go.id.\n3. Bank mengunggah Surat Roya Elektronik dan SHT Elektronik, lalu membayar PNBP sesuai tarif.\n4. Setelah selesai, terbit SHT edisi baru yaitu edisi Roya:\n   - Roya Parsial: edisi sebelumnya tercap, lalu muncul edisi baru yaitu edisi Roya.\n   - Roya Full: tidak terbit edisi baru, edisi sebelumnya tercap merah \"Tidak berlaku lagi karena roya\".\n5. Bentuk keluaran pada sertipikat hak atas tanah:\n   - Masih analog: tidak terbit Sertel edisi 1, melainkan terbit Lembar Pencatatan.\n   - Sudah elektronik: terbit Sertel edisi baru yaitu edisi Roya."
   },
   {
     "id": "b212dcf1-eea6-496a-8299-2a856a6d9c74",

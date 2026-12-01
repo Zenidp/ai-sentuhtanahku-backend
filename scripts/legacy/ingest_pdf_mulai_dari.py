@@ -3,45 +3,24 @@ import requests
 import time
 from pypdf import PdfReader
 from google import genai
-import json
 
 # --- 1. KONFIGURASI ---
-SUPABASE_URL = "https://hzmlxnsnuycvqkpetxhe.supabase.co"
-SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh6bWx4bnNudXljdnFrcGV0eGhlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzEzNDM1ODQsImV4cCI6MjA4NjkxOTU4NH0.0ahv8dGihy3EtCeR-NTPUuh4faW8lnJyq-laH7KGxW0"
-GEMINI_API_KEY = "AIzaSyCAStXtATtpinWyay5RZvRusvZXYJmqGR4"
+SUPABASE_URL = os.getenv("SUPABASE_URL", "")
+SUPABASE_KEY = os.getenv("SUPABASE_KEY", "")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+
+# --- 2. KONFIGURASI RESUME (PENTING!) ---
+# Jika script mati di tengah jalan, lihat log terakhir "Gagal bagian X".
+# Ganti angka 0 di bawah ini menjadi X (misal: 150) untuk melanjutkan.
+MULAI_DARI_PART = 0 
 
 client = genai.Client(api_key=GEMINI_API_KEY)
 
-# --- 2. FUNGSI CEK DUPLIKAT ---
-def is_file_uploaded(filename):
-    """Mengecek ke Supabase apakah file ini sudah pernah diupload"""
-    url = f"{SUPABASE_URL}/rest/v1/bpn_documents"
-    headers = {
-        "apikey": SUPABASE_KEY,
-        "Authorization": f"Bearer {SUPABASE_KEY}",
-    }
-    # Query: Cari data dimana kolom 'sumber' sama dengan filename, ambil 1 saja cukup
-    params = {
-        "sumber": f"eq.{filename}",
-        "select": "id",
-        "limit": "1"
-    }
-    
-    try:
-        response = requests.get(url, headers=headers, params=params)
-        data = response.json()
-        # Jika list tidak kosong, berarti file sudah ada
-        return len(data) > 0
-    except Exception as e:
-        print(f"⚠️ Gagal cek status file: {e}")
-        return False # Anggap belum ada biar aman
-
-# --- 3. FUNGSI STANDAR LAINNYA ---
 def clean_text_basic(text):
     return " ".join(text.split())
 
 def get_pdf_text(pdf_path):
-    print(f"📖 Membaca PDF: {os.path.basename(pdf_path)}...")
+    print(f"📖 Membaca PDF (FULL): {os.path.basename(pdf_path)}...")
     reader = PdfReader(pdf_path)
     text = ""
     for page in reader.pages:
@@ -71,13 +50,17 @@ def generate_embedding(teks):
             )
             return response.embeddings[0].values
         except Exception as e:
-            print(f"⚠️ Gagal embedding: {e}")
-            time.sleep(2)
+            print(f"⚠️ Gagal embedding (percobaan {attempt+1}): {e}")
+            time.sleep(2 * (attempt + 1))
     return None
 
 def upload_to_supabase(chunks, filename):
-    print(f"🚀 Mulai Upload: {filename} ({len(chunks)} bagian)")
+    print(f"\n🚀 Memproses: {filename} (Total {len(chunks)} potongan)")
     
+    # LOGIKA RESUME: Lewati potongan yang sudah sukses sebelumnya
+    if MULAI_DARI_PART > 0:
+        print(f"⏩ Melompati {MULAI_DARI_PART} bagian awal. Lanjut dari Part {MULAI_DARI_PART + 1}...")
+
     headers = {
         "apikey": SUPABASE_KEY,
         "Authorization": f"Bearer {SUPABASE_KEY}",
@@ -87,11 +70,16 @@ def upload_to_supabase(chunks, filename):
     url = f"{SUPABASE_URL}/rest/v1/bpn_documents"
 
     sukses = 0
-    for i in range(len(chunks)):
+    
+    # Loop mulai dari titik resume
+    for i in range(MULAI_DARI_PART, len(chunks)):
         chunk = chunks[i]
         
-        # Retry logic upload
-        for attempt in range(3):
+        # Retry logic 
+        max_retries = 5
+        berhasil = False
+        
+        for attempt in range(max_retries):
             try:
                 vektor = generate_embedding(chunk)
                 if not vektor: break
@@ -104,18 +92,28 @@ def upload_to_supabase(chunks, filename):
                 }
 
                 res = requests.post(url, headers=headers, json=payload, timeout=10)
+                
                 if res.status_code in [200, 201]:
-                    print(f"  ✅ Bagian {i+1} OK")
+                    print(f"  ✅ Bagian {i+1} tersimpan.")
                     sukses += 1
-                    break
+                    berhasil = True
+                    break 
                 else:
+                    print(f"  ❌ Gagal bagian {i+1}: {res.text}")
                     time.sleep(1)
-            except:
-                time.sleep(1)
+                    
+            except Exception as e:
+                print(f"  ⚠️ Koneksi error: {e}")
+                time.sleep(2)
         
-        time.sleep(0.1) 
+        if not berhasil:
+            print(f"❌❌ GAGAL TOTAL di bagian {i+1}. Script berhenti.")
+            print(f"👉 TIPS: Ubah 'MULAI_DARI_PART = {i}' di script lalu jalankan lagi.")
+            exit() # Matikan script agar user sadar ada error
 
-    print(f"🏁 Selesai upload {filename}.\n")
+        time.sleep(0.2) 
+
+    print(f"🏁 Selesai! {sukses} bagian berhasil diupload.")
 
 def main():
     folder_path = "dokumen_sumber"
@@ -126,24 +124,21 @@ def main():
     files = [f for f in os.listdir(folder_path) if f.lower().endswith('.pdf')]
     if not files: return
 
-    print(f"🔍 Mengecek {len(files)} file di folder...")
-
+    print(f"🔍 Ditemukan {len(files)} file PDF. Mode: RAW + RESUME SUPPORT.")
+    
     for file in files:
-        # --- LOGIKA SMART SKIP ---
-        print(f"❓ Memeriksa status: {file} ... ", end="")
-        
-        if is_file_uploaded(file):
-            print("SUDAH ADA di Database. Skip! ⏩")
-            continue # Lanjut ke file berikutnya
-        
-        print("BELUM ADA. Proses... ▶️")
-        
-        # Proses file baru
         path = os.path.join(folder_path, file)
+        
+        # 1. Baca (Raw)
         raw_text = get_pdf_text(path)
-        if len(raw_text) < 50: continue
+        
+        if len(raw_text) < 50:
+            continue
             
+        # 2. Chunking
         chunks = split_text_into_chunks(raw_text)
+        
+        # 3. Upload (Dengan dukungan Resume)
         upload_to_supabase(chunks, file)
 
 if __name__ == "__main__":

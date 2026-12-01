@@ -1,16 +1,18 @@
-"""
-Export knowledge base produksi (Supabase) ke data/kb_snapshot.json — TANPA embedding.
+#!/usr/bin/env python3
+"""Export knowledge base ke data/kb_snapshot.json — TANPA embedding.
 
-Tujuan: seluruh isi tabel bpn_knowledge_base ikut ter-versioning di git,
-jadi ada backup dan setiap koreksi konten bisa dilacak riwayatnya.
+Tujuan: seluruh isi KB ikut ter-versioning di git (backup + riwayat koreksi),
+dan menjadi sumber `scripts/seed_kb.py` untuk mengisi database baru.
 
-Pakai:
-    cd apps/api
-    python scripts/export_kb.py
+Pemakaian (dari folder apps/api, atau di container: `make kb-export`):
+    python scripts/export_kb.py                  # dari DATABASE_URL (lokal/dev)
+    python scripts/export_kb.py --dari-supabase  # dari Supabase produksi via REST
+                                                 # (butuh SUPABASE_URL & SUPABASE_KEY)
 
-Butuh SUPABASE_URL dan SUPABASE_KEY di environment atau di file .env.
 Jalankan ulang setiap selesai mengedit isi KB, lalu commit hasilnya.
 """
+
+import argparse
 import json
 import os
 import sys
@@ -18,58 +20,52 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-OUTPUT = Path(__file__).resolve().parent.parent / "data" / "kb_snapshot.json"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from app import config  # noqa: F401 — memuat apps/api/.env
+
+OUTPUT = Path(__file__).resolve().parents[1] / "data" / "kb_snapshot.json"
 PAGE_SIZE = 500
 
 
-def load_dotenv() -> None:
-    """Muat .env sederhana (KEY=VALUE) dari folder apps/api tanpa dependensi."""
-    env_file = Path(__file__).resolve().parent.parent / ".env"
-    if not env_file.exists():
-        return
-    for line in env_file.read_text().splitlines():
-        line = line.strip()
-        if not line or line.startswith("#") or "=" not in line:
-            continue
-        key, _, value = line.partition("=")
-        os.environ.setdefault(key.strip(), value.strip())
+def from_database() -> list[dict]:
+    from app import db
+    with db.get_pool().connection() as conn:
+        return conn.execute(
+            "SELECT id::text AS id, metadata, content_to_embed, content "
+            "FROM bpn_knowledge_base ORDER BY id").fetchall()
 
 
-def fetch_page(base_url: str, key: str, offset: int) -> list:
-    params = urllib.parse.urlencode({
-        "select": "id,metadata,content_to_embed,content",
-        "order": "id.asc",
-        "limit": PAGE_SIZE,
-        "offset": offset,
-    })
-    req = urllib.request.Request(
-        f"{base_url}/rest/v1/bpn_knowledge_base?{params}",
-        headers={"apikey": key, "Authorization": f"Bearer {key}"},
-    )
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        return json.loads(resp.read().decode())
-
-
-def main() -> None:
-    load_dotenv()
+def from_supabase() -> list[dict]:
     base_url = os.getenv("SUPABASE_URL", "").strip().rstrip("/")
     key = os.getenv("SUPABASE_KEY", "").strip()
     if not base_url or not key:
         sys.exit("❌ SUPABASE_URL / SUPABASE_KEY belum diset (di .env atau environment).")
-
     rows, offset = [], 0
     while True:
-        page = fetch_page(base_url, key, offset)
+        params = urllib.parse.urlencode({"select": "id,metadata,content_to_embed,content",
+                                         "order": "id.asc", "limit": PAGE_SIZE, "offset": offset})
+        req = urllib.request.Request(f"{base_url}/rest/v1/bpn_knowledge_base?{params}",
+                                     headers={"apikey": key, "Authorization": f"Bearer {key}"})
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            page = json.loads(resp.read().decode())
         rows.extend(page)
         if len(page) < PAGE_SIZE:
-            break
+            return rows
         offset += PAGE_SIZE
 
-    OUTPUT.write_text(
-        json.dumps(rows, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    print(f"✅ {len(rows)} dokumen diekspor ke {OUTPUT.relative_to(Path.cwd()) if OUTPUT.is_relative_to(Path.cwd()) else OUTPUT}")
+
+def main() -> None:
+    p = argparse.ArgumentParser(description="Export KB ke data/kb_snapshot.json")
+    p.add_argument("--dari-supabase", action="store_true", help="Ambil dari Supabase produksi.")
+    args = p.parse_args()
+
+    rows = from_supabase() if args.dari_supabase else from_database()
+    # Urutan & bentuk dibuat stabil supaya diff git hanya menunjukkan perubahan nyata.
+    rows = [{"id": r["id"], "metadata": r["metadata"], "content_to_embed": r["content_to_embed"],
+             "content": r["content"]} for r in sorted(rows, key=lambda r: r["id"])]
+    OUTPUT.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"✅ {len(rows)} dokumen diekspor ke {OUTPUT}")
 
 
 if __name__ == "__main__":
