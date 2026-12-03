@@ -1,0 +1,51 @@
+name: Keep-alive (anti-pause Supabase)
+
+# Supabase free tier mem-pause project setelah ~7 hari tanpa aktivitas, dan
+# begitu ke-pause seluruh /api/chat balas 502 (query tabel jadi HTTP 521 dari
+# Cloudflare) walau semua provider LLM sehat. Endpoint /health/db sengaja dibuat
+# murah — cuma SELECT 1 baris, tanpa memanggil LLM/embedding — supaya aman
+# dipanggil terjadwal seperti ini.
+#
+# Interval 3 hari memberi margin 2x terhadap ambang pause 7 hari, jadi satu run
+# yang gagal pun belum berakibat apa-apa.
+
+on:
+  schedule:
+    - cron: "0 3 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    name: Ping /health/db
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping database lewat API
+        env:
+          URL: https://ai-sentuhtanahku-api.onrender.com/health/db
+        run: |
+          # Dua kondisi bikin percobaan pertama wajar gagal, keduanya sembuh sendiri:
+          #   1. Render free tier spin-down — cold start bisa ~50 detik.
+          #   2. Supabase yang terlanjur ke-pause — request pertama justru berfungsi
+          #      sebagai wake-up call dan baru sukses di percobaan berikutnya.
+          # Jadi retry di sini bukan sekadar toleransi error, tapi bagian dari mekanisme
+          # pemulihan. Job baru dinyatakan gagal kalau kelimanya tidak ada yang 200.
+          for i in 1 2 3 4 5; do
+            # Kosongkan dulu: kalau curl gagal total (mis. DNS mati) file tidak ditulis,
+            # dan tanpa ini log akan menampilkan body percobaan sebelumnya seolah-olah baru.
+            : > /tmp/resp.txt
+            code=$(curl -sS -m 90 -o /tmp/resp.txt -w "%{http_code}" "$URL") || code="000"
+            echo "Percobaan $i -> HTTP $code | $(head -c 200 /tmp/resp.txt)"
+
+            if [ "$code" = "200" ]; then
+              echo "::notice::Supabase terjangkau, project tetap aktif."
+              exit 0
+            fi
+
+            if [ "$i" -lt 5 ]; then
+              echo "Belum siap, tunggu 30 detik..."
+              sleep 30
+            fi
+          done
+
+          echo "::error::/health/db tidak balas 200 setelah 5 percobaan. Cek status project Supabase dan Render."
+          exit 1

@@ -1,3 +1,5 @@
+.git
+.github
 .env
 .env.*
 !.env.example
@@ -8,6 +10,11 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 tests/
+docs/
+infra/
 *.code-workspace
 Dockerfile
 .dockerignore
+docker-compose.yml
+Makefile
+CLAUDE.md
