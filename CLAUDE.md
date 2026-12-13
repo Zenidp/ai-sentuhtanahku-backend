@@ -54,6 +54,8 @@ JANGAN pakai port 3000 untuk Senta di mesin ini.
 - Key provider di `.env` disalin dari env Render (1 Des 2026) → lokal & produksi BERBAGI kuota
   (OpenRouter free 50 req/hari, Gemini 1 key). Gemini 3.x Flash sering 503/429.
 - `docker compose restart` tidak membaca ulang `.env` → pakai `make restart` (force-recreate).
+- `config/` di-mount, tapi `app/` dibakar ke image: chain yang memakai **provider baru** (kode `llm.py`
+  berubah) wajib `make up` (build ulang) — `make restart` saja → API crash "Provider tidak dikenal".
 - `make down` di sini memutus frontend dari DB/API; `make reset-db` menghapus data KB DAN chat web.
 - Supabase free tier ter-pause setelah ~7 hari idle (produksi lama) → 502; ada `keepalive.yml`.
 - Model gratis cepat berubah (1 Des 2026: 25 dari 29 model lama mati). Cek: `make llm-status`,

@@ -27,7 +27,10 @@ Legenda: ✅ selesai · 🟡 sebagian · ⬜ belum · 👤 butuh tindakan user
 - ✅ Chain 15 → 22 model aktif (Cloudflare via endpoint OpenAI-compatible: gpt-oss-120b/20b, SEA-LION 27B,
   Llama 4 Scout, Mistral Small 3.1, Qwen 3.8, Gemma 4; OpenRouter Nemotron 3.5 Super/Lightning)
 - 👤 2–4 key Gemini dari project Google BERBEDA → tambahkan ke `GEMINI_API_KEYS` (dipisah koma)
-- 👤 Key Z.ai & LLM7.io → tambahkan provider + model ke chain
+- ✅ Provider baru di kode + chain (13 Des 2026): **OVHcloud** (anonim, aktif: DeepSeek-V4.1-Flash,
+  gpt-oss-120b, Llama 3.3 70B), **Z.ai** (glm-4.7/4.5-flash) & **LLM7** (glm-5.3-flash, ekor) — dilewati otomatis
+  sampai key diisi. ernie-5.5 OpenRouter dinonaktifkan (404)
+- 👤 Daftar & isi `ZAI_API_KEY`, `LLM7_API_KEY` di `.env` → `make restart` → uji `/test-provider/zai`, `/test-provider/llm7`
 - ⬜ (Hanya bila mode bge dipakai) threshold terpisah untuk bge-m3 (skornya lebih rendah: "lama proses roya" hanya 1 dokumen tepat 0.50)
 - ✅ Fallback chain pindah ke `config/llm_chain.toml`, diperbarui dgn model yang hidup 1 Des 2026
 - ✅ Circuit breaker + batas waktu total 45 dtk (web memutus di 60 dtk)
@@ -61,7 +64,8 @@ Legenda: ✅ selesai · 🟡 sebagian · ⬜ belum · 👤 butuh tindakan user
 - ⬜ Hybrid search (vektor + full-text Postgres) untuk istilah persis ("PP 24/1997 Pasal 57")
 - ⬜ Tampilkan `sumber` di UI (API sudah kirim, web membuang)
 - ⬜ Pisahkan system prompt & pertanyaan user (mitigasi prompt injection)
-- ⬜ Persona formal-ramah untuk kanal kementerian (ganti "bestie"/"ngeles")
+- ✅ Persona sopan semi-formal, sapaan "Kak", emoji secukupnya, istilah resmi wajib utuh (13 Des 2026);
+  pesan error & sambutan web ikut disesuaikan
 - ⬜ Set evaluasi ±50–200 pertanyaan + skrip penilai; pakai juga untuk mengurutkan chain
 - ⬜ Health check terjadwal chain + laporan model hidup/mati
 - ⬜ Adaptor Cloudflare `gpt-oss-120b` (format respons beda)

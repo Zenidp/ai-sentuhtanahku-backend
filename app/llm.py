@@ -38,11 +38,13 @@ class LLMError(Exception):
 # ---------------------------------------------------------------------------
 
 def _openai_compatible(url: str, key: str, extra_headers: dict | None = None):
+    # key kosong = provider anonim (mis. OVHcloud tanpa token) → tanpa header Authorization.
+    auth = {"Authorization": f"Bearer {key}"} if key else {}
+
     def call(prompt: str, model: str, timeout: float) -> str:
         resp = requests.post(
             url,
-            headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json",
-                     **(extra_headers or {})},
+            headers={**auth, "Content-Type": "application/json", **(extra_headers or {})},
             json={"model": model, "messages": [{"role": "user", "content": prompt}],
                   "max_tokens": config.LLM_MAX_TOKENS},
             timeout=timeout,
@@ -132,6 +134,20 @@ def _build_providers() -> dict[str, Provider]:
                                f"{c.CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions",
                                c.CLOUDFLARE_API_TOKEN),
             lambda: bool(c.CLOUDFLARE_ACCOUNT_ID and c.CLOUDFLARE_API_TOKEN)),
+        # OVHcloud AI Endpoints: boleh TANPA token (anonim, ±2 req/menit per IP).
+        # Token opsional menaikkan batas. Diuji 13 Des 2026.
+        "ovhcloud": Provider(
+            _openai_compatible("https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions",
+                               c.OVH_AI_ENDPOINTS_ACCESS_TOKEN),
+            lambda: True),
+        # Z.ai (pembuat GLM): GLM-*-Flash gratis, perlu key.
+        "zai": Provider(
+            _openai_compatible("https://api.z.ai/api/paas/v4/chat/completions", c.ZAI_API_KEY),
+            lambda: bool(c.ZAI_API_KEY)),
+        # LLM7.io: agregator pihak ketiga — hanya model terbuka, di ekor chain.
+        "llm7": Provider(
+            _openai_compatible("https://api.llm7.io/v1/chat/completions", c.LLM7_API_KEY),
+            lambda: bool(c.LLM7_API_KEY)),
         "gemini": Provider(_gemini, lambda: bool(c.GEMINI_API_KEYS)),
     }
 

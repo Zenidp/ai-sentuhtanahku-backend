@@ -185,3 +185,30 @@ def test_redact():
     s = redact("postgresql://senta:pw123@db:5432/x Bearer abcdef123456 /accounts/"
                + "a" * 32 + "/ai")
     assert "pw123" not in s and "abcdef123456" not in s and "a" * 32 not in s
+
+
+@pytest.mark.parametrize("key, expect_auth", [("", False), ("rahasia", True)])
+def test_openai_compatible_tanpa_key_tanpa_authorization(monkeypatch, key, expect_auth):
+    """Provider anonim (OVHcloud tanpa token) tidak boleh mengirim 'Bearer ' kosong."""
+    sent = {}
+
+    class Resp:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"choices": [{"message": {"content": "ok"}}]}
+
+    def fake_post(url, headers, json, timeout):
+        sent.update(headers)
+        return Resp()
+
+    monkeypatch.setattr(llm.requests, "post", fake_post)
+    assert llm._openai_compatible("https://contoh/v1", key)("p", "m", 5) == "ok"
+    assert ("Authorization" in sent) is expect_auth
+
+
+def test_chain_memuat_provider_baru():
+    assert {"ovhcloud", "zai", "llm7"} <= set(llm.PROVIDERS)
+    assert llm.PROVIDERS["ovhcloud"].has_key()  # anonim: selalu siap
+    assert any(e.provider == "ovhcloud" for e in llm.CHAIN)

@@ -15,7 +15,9 @@
 #     kuota & gangguan tiap provider terpisah, jadi ini menambah ketahanan.
 #
 # provider yang dikenal: openrouter, groq, cerebras, sambanova, mistral, nvidia,
-#                        scaleway, cloudflare, gemini
+#                        scaleway, cloudflare, gemini, ovhcloud, zai, llm7
+#   - Model yang provider-nya belum punya key otomatis DILEWATI (tidak error),
+#     jadi entri zai/llm7 aman dipasang sebelum key diisi.
 
 # ── Tier 1: model terbesar ────────────────────────────────────────────────
 [[model]]
@@ -111,6 +113,40 @@ provider = "cloudflare"
 model = "@cf/google/gemma-4-26b-a4b-it"
 note = "26B MoE (4B aktif) reasoning — lambat. Uji 1 Des 2026: OK 17 dtk"
 
+# ── Tier 3b: provider tambahan 13 Des 2026 ────────────────────────────────
+# Z.ai = pembuat GLM; gratis untuk model *-Flash. Butuh ZAI_API_KEY (dilewati bila kosong).
+[[model]]
+provider = "zai"
+model = "glm-4.7-flash"
+note = "Gratis dari Z.ai (server China, ±1 req/dtk). Belum diuji live — menunggu ZAI_API_KEY"
+
+[[model]]
+provider = "zai"
+model = "glm-4.5-flash"
+note = "Gratis dari Z.ai. Belum diuji live — menunggu ZAI_API_KEY"
+
+# OVHcloud anonim (tanpa token) ±2 req/menit per IP → 429 cepat saat ramai; circuit breaker menangani.
+[[model]]
+provider = "ovhcloud"
+model = "DeepSeek-V4.1-Flash-1017"
+note = "Uji 13 Des 2026 (anonim): OK 1.3 dtk, definisi hak tanggungan tepat"
+
+[[model]]
+provider = "ovhcloud"
+model = "gpt-oss-120b"
+note = "120B, provider ketiga untuk model yang sama. Uji 13 Des 2026 (anonim): OK 1.6 dtk"
+
+[[model]]
+provider = "ovhcloud"
+model = "Meta-Llama-3_3-70B-Instruct"
+note = "70B. Uji 13 Des 2026 (anonim): OK 7.4 dtk"
+
+[[model]]
+provider = "ovhcloud"
+model = "Qwen3.5-397B-A17B"
+enabled = false
+note = "397B MoE reasoning. Uji 13 Des 2026: respons kosong (max_tokens 600) lalu 429. Uji ulang dengan token OVH"
+
 # ── Tier 4: router acak & model kecil ─────────────────────────────────────
 [[model]]
 provider = "openrouter"
@@ -126,6 +162,13 @@ note = "20B. Uji 1 Des 2026: OK 0.7 dtk (jawaban kurang tepat di 1 uji)"
 provider = "cloudflare"
 model = "@cf/openai/gpt-oss-20b"
 note = "20B, provider kedua. Uji 1 Des 2026: OK 1.9 dtk"
+
+# LLM7.io = agregator pihak ketiga yang juga menjajakan model tertutup (Claude/GPT/Gemini) "gratis"
+# → status resminya meragukan. Hanya model TERBUKA, di ekor. deepseek-v4.1-flash di LLM7 = 402 berbayar.
+[[model]]
+provider = "llm7"
+model = "glm-5.3-flash"
+note = "Belum diuji live — menunggu LLM7_API_KEY (tanpa key: 401)"
 
 [[model]]
 provider = "gemini"
