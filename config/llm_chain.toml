@@ -26,17 +26,18 @@ note = "550B MoE (55B aktif). Uji 1 Des 2026: OK 1–11 dtk, kadang timeout"
 [[model]]
 provider = "openrouter"
 model = "baidu/ernie-5.5-flash-preview:free"
-note = "280B. Uji 1 Des 2026: OK 2 dtk, kadang 429"
+enabled = false
+note = "280B. Uji 1 Des 2026: OK 2 dtk, kadang 429. MATI 13 Des 2026: 404 Not Found (model dihapus dari OpenRouter)"
 
 [[model]]
 provider = "gemini"
 model = "gemini-3.8-flash"
-note = "Uji 1 Des 2026: sering 503/429 — circuit breaker menangani"
+note = "Uji 1 Des 2026: sering 503/429 — circuit breaker menangani. Uji 13 Des 2026: 504 DEADLINE_EXCEEDED (19 dtk)"
 
 [[model]]
 provider = "gemini"
 model = "gemini-3.7-flash"
-note = "Uji 1 Des 2026: sering 503/429"
+note = "Uji 1 Des 2026: sering 503/429. Uji 13 Des 2026: 504 DEADLINE_EXCEEDED (19 dtk)"
 
 [[model]]
 provider = "gemini"
@@ -83,7 +84,7 @@ note = "Reasoning. Uji 1 Des 2026: OK 6.8 dtk (butuh max_tokens besar)"
 [[model]]
 provider = "openrouter"
 model = "google/gemma-4-31b-it:free"
-note = "31B. Uji 1 Des 2026: 429 rate limit (model ada)"
+note = "31B. Uji 1 Des 2026: 429 rate limit (model ada). Uji 13 Des 2026: masih 429"
 
 [[model]]
 provider = "groq"
